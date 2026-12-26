@@ -17,149 +17,107 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/styles.css">
+  <style>
+    :root{--bg:#f7f8fc;--ink:#18233a;--navy:#101d34;--muted:#59667a;--blue:#4166ef;--line:#e1e6ef}
+    *,*::before,*::after{box-sizing:border-box}
+    body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(16px,4vw,48px);background:radial-gradient(ellipse at 12% 10%,#e8eeff 0,transparent 55%),var(--bg);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+    h1,h2,p{margin:0}
+    h1,h2{font-family:"Manrope",system-ui,sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+    .profile{width:min(100%,1000px);display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(26px,4.5vw,56px);align-items:center;padding:clamp(24px,4vw,44px);border:1px solid #e3e7f0;border-radius:26px;background:#fff;box-shadow:0 20px 70px #192c5910}
+    .portrait{position:relative;align-self:stretch;border-radius:18px;overflow:hidden;isolation:isolate;min-height:410px;background:linear-gradient(145deg,#e1eaff,#b5c9ed)}
+    .portrait::before,.portrait::after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid #ffffff99;border-radius:50%;aspect-ratio:1;width:90%;left:5%;top:10%}
+    .portrait::after{width:128%;left:-14%;top:-12%}
+    .portrait img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;object-position:center bottom}
+    .content{min-width:0}
+    .eyebrow{display:flex;align-items:center;gap:8px;color:#3556a9;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:12px}
+    .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px #4166ef17;flex:none}
+    h1{font-size:clamp(35px,4.6vw,61px);font-weight:800;line-height:1.04;letter-spacing:-.065em;margin-bottom:10px}
+    h1 span{color:var(--blue)}
+    .headline{font-size:clamp(19px,2.1vw,25px);font-weight:700;letter-spacing:-.035em;color:#2d4266;line-height:1.3}
+    .intro{font-size:15px;line-height:1.65;color:var(--muted);margin:14px 0}
+    .expertise{display:flex;flex-wrap:wrap;gap:6px;list-style:none;padding:0;margin:0 0 20px}
+    .expertise li{font-size:11px;font-weight:600;line-height:1.35;color:#465675;background:#f1f4fc;border:1px solid #e4e9f4;padding:5px 9px;border-radius:6px}
+    .connect{border-top:1px solid var(--line);padding-top:17px}
+    h2{font-size:16px;font-weight:800;letter-spacing:-.025em;margin-bottom:10px}
+    .links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+    .link{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;min-height:50px;border:1px solid var(--line);border-radius:9px;transition:background .15s,border-color .15s,transform .15s}
+    .link:hover{background:#f3f6ff;border-color:#94a9f6;transform:translateY(-1px)}
+    .link strong{display:block;font-size:13px;font-weight:700;line-height:1.25}
+    .link small{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.2}
+    .link .arrow{color:var(--blue);font-size:17px;flex:none}
+    .link:first-child{background:var(--navy);color:#fff;border-color:var(--navy)}
+    .link:first-child:hover{background:#24426c}
+    .link:first-child small{color:#d2dced}
+    .link:first-child .arrow{color:#b6c8ff}
+    .link:last-child{grid-column:1/-1}
+    @media(max-width:700px){
+      body{padding:16px}
+      .profile{max-width:480px;grid-template-columns:1fr;gap:0;padding:20px;border-radius:20px;align-items:start}
+      .portrait{width:84px;height:84px;min-height:0;border-radius:14px;grid-row:1;grid-column:1;z-index:1;align-self:start}
+      .content{grid-row:1;grid-column:1}
+      .identity{min-height:84px;padding-left:100px;display:flex;flex-direction:column;justify-content:center}
+      .eyebrow{font-size:10px;letter-spacing:.04em;margin-bottom:6px;gap:5px}
+      .eyebrow::before{width:6px;height:6px;box-shadow:none}
+      h1{font-size:clamp(25px,7vw,39px);margin-bottom:5px;line-height:1.08}
+      .headline{font-size:16px}
+      .intro{font-size:14px;margin:15px 0 10px;line-height:1.5}
+      .expertise{margin-bottom:14px;gap:5px}
+      .expertise li{font-size:10px;padding:4px 7px}
+      .connect{padding-top:12px}
+      .link{min-height:46px;padding:9px 10px}
+      .link strong{font-size:12px}
+      .link small{font-size:10px}
+    }
+    @media(max-width:360px){
+      body{padding:10px}
+      .profile{padding:15px}
+      .portrait{width:66px;height:66px}
+      .identity{min-height:66px;padding-left:78px}
+      .headline{font-size:14px}
+      .link small{display:none}
+      .link{min-height:44px}
+    }
+    @media(min-width:701px) and (max-height:700px){
+      body{padding-block:16px}
+      .profile{padding-block:24px}
+      .portrait{min-height:350px}
+      .eyebrow{margin-bottom:8px}
+      .intro{margin:10px 0}
+      .expertise{margin-bottom:14px}
+      .connect{padding-top:12px}
+      .link{min-height:46px;padding-block:8px}
+    }
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header">
-    <div class="container nav">
-      <a class="brand" href="#home" aria-label="Karim Baidar, home">
-        <span class="brand-mark" aria-hidden="true">kb<span>.</span></span>
-        <span class="brand-text">Karim Baidar</span>
-      </a>
-
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#focus">Focus</a>
-        <a href="#connect">Connect</a>
+  <main class="profile" aria-labelledby="name">
+    <div class="portrait">
+      <img src="./kb.png" alt="Portrait of Karim Baidar" width="402" height="537" fetchpriority="high">
+    </div>
+    <div class="content">
+      <header class="identity">
+        <p class="eyebrow">AI Solutions Architect</p>
+        <h1 id="name">Karim Baidar<span>.</span></h1>
+        <p class="headline">Building AI that works beyond the demo.</p>
+      </header>
+      <p class="intro">I architect AI agents, connected knowledge systems, and reasoning layers to help enterprises turn fragmented information into reliable decisions and useful automation.</p>
+      <ul class="expertise" aria-label="Areas of expertise">
+        <li>Agentic AI</li><li>Knowledge graphs &amp; RAG</li><li>AI reliability</li><li>Machine learning</li><li>Deep learning</li><li>Data engineering</li>
+      </ul>
+      <nav class="connect" aria-labelledby="connect-title">
+        <h2 id="connect-title">Find me around the web</h2>
+        <div class="links">
+          <a class="link" href="https://www.linkedin.com/in/karimbaidar" target="_blank" rel="noopener noreferrer"><span><strong>LinkedIn</strong><small>/in/karimbaidar</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="link" href="https://github.com/karimbaidar" target="_blank" rel="noopener noreferrer"><span><strong>GitHub</strong><small>@karimbaidar</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="link" href="https://stackoverflow.com/users/3154336/karim-baidar" target="_blank" rel="noopener noreferrer"><span><strong>Stack Overflow</strong><small>karim-baidar</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="link" href="https://medium.com/@karimbaidar" target="_blank" rel="noopener noreferrer"><span><strong>Medium</strong><small>@karimbaidar</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+          <a class="link" href="https://www.hackerrank.com/profile/karimbaidar" target="_blank" rel="noopener noreferrer"><span><strong>HackerRank</strong><small>karimbaidar</small></span><span class="arrow" aria-hidden="true">↗</span></a>
+        </div>
       </nav>
-      <a class="nav-profile" href="https://github.com/karimbaidar" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero container" id="home" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot" aria-hidden="true"></span> AI SOLUTIONS ARCHITECT</div>
-        <p class="hero-greeting">Hello, I'm</p>
-        <h1 id="hero-title">Karim<br>Baidar<span class="dot">.</span></h1>
-        <p class="hero-positioning">Building AI that works<br> beyond the demo.</p>
-        <p class="hero-lead">I architect AI agents, connected knowledge systems, and reasoning layers to help enterprises turn fragmented information into reliable decisions and useful automation.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#focus">Explore my focus <span aria-hidden="true">↘</span></a>
-          <a class="btn btn-secondary" href="https://www.linkedin.com/in/karimbaidar" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="hero-tags" aria-label="Areas of expertise">
-          <span>Agentic AI</span><span>Knowledge graphs &amp; RAG</span><span>AI reliability</span>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="portrait-frame">
-          <div class="portrait-orbit orbit-one" aria-hidden="true"></div>
-          <div class="portrait-orbit orbit-two" aria-hidden="true"></div>
-          <span class="portrait-top-label" aria-hidden="true">AI AGENTS / KNOWLEDGE / RELIABILITY</span>
-          <img class="portrait" src="./kb.png" alt="Portrait of Karim Baidar" width="650" height="700" fetchpriority="high">
-          <div class="portrait-bottom">
-            <span><span class="portrait-dot" aria-hidden="true"></span> Thinking beyond the demo</span>
-            <span aria-hidden="true">KB / 01</span>
-          </div>
-        </div>
-        <div class="portrait-note"><span class="note-line" aria-hidden="true"></span> Designing AI for real-world complexity.</div>
-      </div>
-    </section>
-
-    <section class="about-section" id="about" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div class="section-heading-group">
-          <div class="section-kicker"><span>01</span> / ABOUT MY WORK</div>
-          <h2 id="about-title">From possibility<br>to <em>reliability.</em></h2>
-        </div>
-        <div class="about-copy">
-          <p>Enterprise AI still struggles with fragmented knowledge, weak reasoning, brittle automation, and decisions that fail to scale. My work focuses on agent architectures, graph ontologies, and reasoning layers that help AI understand context, connect knowledge, and execute reliably in real-world environments.</p>
-          <p>I’m building the infrastructure that turns AI from a powerful demo into a production-grade problem-solving system. That means connecting machine learning and deep learning foundations with the data engineering and systems thinking needed to make it work.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="focus-section" id="focus" aria-labelledby="focus-title">
-      <div class="container">
-        <div class="focus-heading">
-          <div>
-            <div class="section-kicker"><span>02</span> / AREAS OF FOCUS</div>
-            <h2 id="focus-title">Where AI gets real<span class="dot">.</span></h2>
-          </div>
-          <p>From reasoning to retrieval to execution, I focus on the architecture that makes enterprise AI useful and dependable.</p>
-        </div>
-        <div class="focus-grid">
-          <article class="focus-card">
-            <span class="focus-number">01 /</span>
-            <span class="focus-glyph" aria-hidden="true">✳</span>
-            <h3>Agentic AI systems</h3>
-            <p>Designing agent architectures for reasoning, tool use, and coordinated workflows with meaningful human control.</p>
-          </article>
-          <article class="focus-card">
-            <span class="focus-number">02 /</span>
-            <span class="focus-glyph" aria-hidden="true">⌘</span>
-            <h3>Knowledge graphs &amp; RAG</h3>
-            <p>Connecting fragmented enterprise knowledge so AI can retrieve relevant context and reason on stronger foundations.</p>
-          </article>
-          <article class="focus-card">
-            <span class="focus-number">03 /</span>
-            <span class="focus-glyph" aria-hidden="true">↗</span>
-            <h3>Reliable AI architecture</h3>
-            <p>Reasoning layers, evaluation, and safeguards that help AI systems behave consistently beyond prototypes.</p>
-          </article>
-        </div>
-        <div class="foundation-band" aria-labelledby="foundation-title">
-          <div class="foundation-intro">
-            <p class="foundation-kicker">THE FOUNDATIONS</p>
-            <h3 id="foundation-title">Built on the fundamentals.</h3>
-            <p>The strongest AI systems need solid models, trustworthy data, and rigorous thinking beneath the architecture.</p>
-          </div>
-          <div class="foundation-list">
-            <div class="foundation-item">
-              <span class="foundation-count" aria-hidden="true">01</span>
-              <div><strong>Machine learning</strong><span>Statistical thinking, model behavior, and evaluation.</span></div>
-            </div>
-            <div class="foundation-item">
-              <span class="foundation-count" aria-hidden="true">02</span>
-              <div><strong>Deep learning</strong><span>Neural networks, embeddings, and transformers.</span></div>
-            </div>
-            <div class="foundation-item">
-              <span class="foundation-count" aria-hidden="true">03</span>
-              <div><strong>Data engineering</strong><span>Quality pipelines and reliable data foundations.</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="connect-section" id="connect" aria-labelledby="connect-title">
-      <div class="container connect-inner">
-        <div class="connect-heading">
-          <div class="section-kicker"><span>03</span> / LET'S CONNECT</div>
-          <h2 id="connect-title">Find me around<br>the web<span class="dot">.</span></h2>
-          <p>Open to conversations about agentic AI, enterprise knowledge, and building dependable AI systems.</p>
-        </div>
-        <div class="social-list" aria-label="Profiles and social links">
-          <a href="https://www.linkedin.com/in/karimbaidar" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/karimbaidar" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>
-          <a href="https://stackoverflow.com/users/3154336/karim-baidar" target="_blank" rel="noopener noreferrer"><span>Stack Overflow</span><span aria-hidden="true">↗</span></a>
-          <a href="https://medium.com/@karimbaidar" target="_blank" rel="noopener noreferrer"><span>Medium</span><span aria-hidden="true">↗</span></a>
-          <a href="https://www.hackerrank.com/profile/karimbaidar" target="_blank" rel="noopener noreferrer"><span>HackerRank</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
   </main>
-
-  <footer class="footer">
-    <div class="container footer-inner">
-      <span>© 2026 Karim Baidar</span>
-      <span>Designed for clarity. Built to last.</span>
-      <a href="#home">Back to top <span aria-hidden="true">↑</span></a>
-    </div>
-  </footer>
 </body>
 </html>
